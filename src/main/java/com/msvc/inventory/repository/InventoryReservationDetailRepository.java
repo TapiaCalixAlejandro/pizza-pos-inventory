@@ -13,4 +13,5 @@ public interface InventoryReservationDetailRepository extends
             Long reservationId,
             Long ingredientId
     );
+    boolean existsByIngredient_Id(Long ingredientId);
 }

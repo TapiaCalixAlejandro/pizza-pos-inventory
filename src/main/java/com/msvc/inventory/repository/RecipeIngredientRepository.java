@@ -16,4 +16,5 @@ public interface RecipeIngredientRepository extends JpaRepository<RecipeIngredie
             Long recipeId,
             Long ingredientId
     );
+    boolean existsByIngredient_Id(Long ingredientId);
 }
