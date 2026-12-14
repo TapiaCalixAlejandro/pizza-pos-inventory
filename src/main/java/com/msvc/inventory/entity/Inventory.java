@@ -12,22 +12,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import jakarta.persistence.UniqueConstraint;
 import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(
-        name = "inventories",
-        uniqueConstraints = {
-                @UniqueConstraint(
-                        name = "uk_inventory_name",
-                        columnNames = "name"
-                )
-        }
-)
+@Table(name = "inventories")
 public class Inventory {
 
     @Id
@@ -41,16 +32,36 @@ public class Inventory {
     @Column(nullable = false, length = 20)
     private UnitOfMeasurement unit;
 
-    @Column(name = "current_stock", nullable = false, precision = 12, scale = 3)
+    @Column(
+            name = "current_stock",
+            nullable = false,
+            precision = 12,
+            scale = 3
+    )
     private BigDecimal currentStock;
 
-    @Column(name = "reserved_stock", nullable = false, precision = 12, scale = 3)
+    @Column(
+            name = "reserved_stock",
+            nullable = false,
+            precision = 12,
+            scale = 3
+    )
     private BigDecimal reservedStock;
 
-    @Column(name = "minimum_stock", nullable = false, precision = 12, scale = 3)
+    @Column(
+            name = "minimum_stock",
+            nullable = false,
+            precision = 12,
+            scale = 3
+    )
     private BigDecimal minimumStock;
 
-    @Column(name = "cost_per_unit", nullable = false, precision = 12, scale = 4)
+    @Column(
+            name = "cost_per_unit",
+            nullable = false,
+            precision = 12,
+            scale = 4
+    )
     private BigDecimal costPerUnit;
 
     @Enumerated(EnumType.STRING)
@@ -60,7 +71,11 @@ public class Inventory {
     @Version
     private Long version;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(
+            name = "created_at",
+            nullable = false,
+            updatable = false
+    )
     private LocalDateTime createdAt;
 
     @Column(name = "updated_at", nullable = false)

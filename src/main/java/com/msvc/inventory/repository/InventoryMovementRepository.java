@@ -1,13 +1,25 @@
 package com.msvc.inventory.repository;
 
 import com.msvc.inventory.entity.InventoryMovement;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
-
 public interface InventoryMovementRepository extends JpaRepository<InventoryMovement, Long> {
-    List<InventoryMovement> findByIngredientIdOrderByCreatedAtDesc(Long ingredientId);
-    List<InventoryMovement> findByOrderIdOrderByCreatedAtDesc(Long orderId);
-    List<InventoryMovement> findByReservationIdOrderByCreatedAtDesc(Long reservationId);
+    Page<InventoryMovement> findByIngredient_IdOrderByCreatedAtDesc(
+            Long ingredientId,
+            Pageable pageable
+    );
+
+    Page<InventoryMovement> findByOrderIdOrderByCreatedAtDesc(
+            Long orderId,
+            Pageable pageable
+    );
+
+    Page<InventoryMovement> findByReservationIdOrderByCreatedAtDesc(
+            Long reservationId,
+            Pageable pageable
+    );
+
     boolean existsByIngredient_Id(Long ingredientId);
 }

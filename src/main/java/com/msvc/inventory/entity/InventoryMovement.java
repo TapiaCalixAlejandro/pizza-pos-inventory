@@ -20,44 +20,72 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "inventory_movements")
 public class InventoryMovement {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ingredient_id", nullable = false)
+    @JoinColumn(
+            name = "ingredient_id",
+            nullable = false,
+            updatable = false
+    )
     private Inventory ingredient;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(
+            nullable = false,
+            length = 20,
+            updatable = false
+    )
     private MovementType type;
 
-    @Column(nullable = false, precision = 12, scale = 3)
+    @Column(
+            nullable = false,
+            precision = 12,
+            scale = 3,
+            updatable = false
+    )
     private BigDecimal quantity;
 
-    @Column(name = "previous_stock", nullable = false, precision = 12, scale = 3)
+    @Column(
+            name = "previous_stock",
+            nullable = false,
+            precision = 12,
+            scale = 3,
+            updatable = false
+    )
     private BigDecimal previousStock;
 
-    @Column(name = "new_stock", nullable = false, precision = 12, scale = 3)
+    @Column(
+            name = "new_stock",
+            nullable = false,
+            precision = 12,
+            scale = 3,
+            updatable = false
+    )
     private BigDecimal newStock;
 
-    @Column(name = "reference_id")
+    @Column(name = "reference_id", updatable = false)
     private Long referenceId;
 
-    @Column(length = 300)
+    @Column(length = 300, updatable = false)
     private String description;
 
-    @Column(name = "order_id")
+    @Column(name = "order_id", updatable = false)
     private Long orderId;
 
-    @Column(name = "reservation_id")
+    @Column(name = "reservation_id", updatable = false)
     private Long reservationId;
 
-    @Column(name = "created_by")
+    @Column(name = "created_by", updatable = false)
     private Long createdBy;
 
-    @Column(name = "created_at",  nullable = false, updatable = false)
+    @Column(
+            name = "created_at",
+            nullable = false,
+            updatable = false
+    )
     private LocalDateTime createdAt;
 
     public InventoryMovement() {
@@ -163,5 +191,4 @@ public class InventoryMovement {
     void prePersist() {
         this.createdAt = LocalDateTime.now();
     }
-
 }
